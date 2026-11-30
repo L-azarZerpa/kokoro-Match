@@ -433,17 +433,15 @@ export default function ThovpiExperience({
                 Elige una respuesta por afirmación: A mide identificación personal, B aptitud
                 percibida, C aspiraciones y D preferencias. No hay respuestas correctas o incorrectas.
               </Text>
-              {__DEV__ ? (
-                <Pressable
-                  onPress={handleQuickFill}
-                  accessibilityRole="button"
-                  className="mb-5 self-center rounded-full border border-violet-400/50 bg-violet-500/15 px-4 py-2"
-                >
-                  <Text className="text-xs font-extrabold text-violet-300">
-                    Autollenar y ver resultados (Prueba)
-                  </Text>
-                </Pressable>
-              ) : null}
+              <Pressable
+                onPress={handleQuickFill}
+                accessibilityRole="button"
+                className="mb-5 self-center rounded-full border border-violet-400/50 bg-violet-500/15 px-4 py-2"
+              >
+                <Text className="text-xs font-extrabold text-violet-300">
+                  Autollenar y ver resultados (Prueba)
+                </Text>
+              </Pressable>
               {currentQuestions.map((question) => (
                 <QuestionCard
                   key={question.id}
