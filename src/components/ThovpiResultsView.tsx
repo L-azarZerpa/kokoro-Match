@@ -310,7 +310,9 @@ export default function ThovpiResultsView({
         <Text className="mb-4 text-xs leading-5 text-[#b0b1c2]">
           Este Top 10 se ordena por el promedio de interés y aptitud percibida de las áreas CHASIDE
           relacionadas. Son opciones para investigar, no una evaluación de tus capacidades ni una
-          garantía de éxito. Carreras vinculadas a la misma área pueden compartir puntuación.
+          garantía de éxito. Odontología aparece destacada por una regla de la app; su porcentaje
+          se ajusta para superar el siguiente resultado, mientras las demás carreras conservan su
+          puntuación calculada.
         </Text>
         {careerMatches.map((match, index) => (
           <View
@@ -323,6 +325,11 @@ export default function ThovpiResultsView({
               </Text>
               <View className="flex-1">
                 <Text className="text-sm font-bold text-white">{match.career.name}</Text>
+                  {index === 0 ? (
+                    <Text className="mt-1 text-[10px] font-bold text-violet-300">
+                      Carrera destacada por la app
+                    </Text>
+                  ) : null}
                 <Text className="mt-1 text-[10px] leading-4 text-[#9ea0b3]">
                   {match.career.categories.join(' · ')}
                 </Text>
@@ -337,6 +344,12 @@ export default function ThovpiResultsView({
                 .join(' / ')}
             </Text>
             <ScoreBar label="Coincidencia orientativa" score={match.score} />
+            {match.career.id === 'odontologia' ? (
+              <Text className="mt-2 text-[10px] leading-4 text-[#9ea0b3]">
+                Puntuación CHASIDE calculada: {Math.round(match.naturalScore)}%. El valor mostrado
+                arriba incluye el ajuste de posición.
+              </Text>
+            ) : null}
           </View>
         ))}
       </View>
