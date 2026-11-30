@@ -20,6 +20,7 @@ import type {
   Question,
   ThovpiAnswers,
   ThovpiCareer,
+  ThovpiCareerMatch,
   ThovpiChasideCode,
   ThovpiQuestion,
   ThovpiResponseField,
@@ -56,6 +57,7 @@ export interface SaveThovpiTestAttemptParams {
   questions: ThovpiQuestion[];
   answers: ThovpiAnswers;
   results: ThovpiResults;
+  careerMatches: ThovpiCareerMatch[];
 }
 
 export async function loadGameSession(gameId: string): Promise<LoadedGameSession> {
@@ -262,8 +264,22 @@ export async function saveThovpiTestAttempt({
   questions,
   answers,
   results,
+  careerMatches,
 }: SaveThovpiTestAttemptParams): Promise<void> {
+  if (careerMatches.length !== 10) {
+    throw new Error(`THOVPI_INVALID_CAREER_TOP_COUNT:${careerMatches.length}`);
+  }
+
   const resolvedGameTitle = gameTitle || 'THOVPI-120';
+  const careerTop10 = careerMatches.map((match, index) => ({
+    rank: index + 1,
+    careerId: match.career.id,
+    name: match.career.name,
+    categories: match.career.categories,
+    chasideCodes: match.career.chasideCodes,
+    score: match.score,
+    matchedAreas: match.matchedAreas,
+  }));
   const detailedResponses = questions.map((question) => ({
     questionId: question.id,
     order: question.order,
@@ -289,6 +305,7 @@ export async function saveThovpiTestAttempt({
     holland: results.holland,
     intelligences: results.intelligences,
     chaside: results.chaside,
+    careerTop10,
     detailedResponses,
     updatedAt,
   });
@@ -303,6 +320,7 @@ export async function saveThovpiTestAttempt({
           holland: results.holland,
           intelligences: results.intelligences,
           chaside: results.chaside,
+          careerTop10,
           updatedAt,
         },
       },
