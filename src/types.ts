@@ -4,6 +4,7 @@ export interface Game {
   imageUrl?: string;
   isFeatured?: boolean;
   testIds?: string[];
+  experienceType?: string;
   [key: string]: unknown;
 }
 
@@ -27,6 +28,78 @@ export interface Question {
   dimension?: string;
   pole?: MbtiPole;
   direction?: 'inverse' | 'direct' | string;
+}
+
+export type ThovpiSection = 'A' | 'B' | 'C' | 'D';
+export type ThovpiResponseField = 'sectionRating' | 'aptitude';
+export type ThovpiHollandDimension = 'R' | 'I' | 'A' | 'S' | 'E' | 'C';
+export type ThovpiIntelligenceCode = 'LI' | 'LM' | 'VE' | 'CK' | 'MU' | 'IP' | 'IN' | 'NA';
+export type ThovpiChasideCode = 'C' | 'H' | 'A' | 'S' | 'I' | 'D' | 'E';
+
+export interface ThovpiQuestion {
+  id: string;
+  order: number;
+  text: string;
+  section: ThovpiSection;
+  category: 'scored' | 'joke';
+  isScored: boolean;
+  responseFields: ThovpiResponseField[];
+  holland?: ThovpiHollandDimension;
+  intelligence?: ThovpiIntelligenceCode;
+  chaside?: ThovpiChasideCode;
+  hollandRatingField?: 'sectionRating' | 'aptitude';
+}
+
+export type ThovpiAnswers = Record<string, number>;
+
+export interface ThovpiResponseScales {
+  aptitude: string[];
+  sectionRating: string[];
+}
+
+export interface ThovpiResults {
+  answeredScored: number;
+  holland: {
+    dimension: ThovpiHollandDimension;
+    label: string;
+    score: number;
+    parts: Record<ThovpiSection, number>;
+  }[];
+  intelligences: {
+    dimension: ThovpiIntelligenceCode;
+    label: string;
+    affinity: number;
+    aptitude: number;
+    combined: number;
+  }[];
+  chaside: {
+    area: ThovpiChasideCode;
+    label: string;
+    interest: number;
+    aptitude: number;
+    combined: number;
+    hollandRelated: number;
+    intelligenceRelated: number;
+    integrated: number;
+  }[];
+}
+
+export interface ThovpiCareer {
+  id: string;
+  name: string;
+  categories: string[];
+  order: number;
+  chasideCodes: ThovpiChasideCode[];
+}
+
+export interface ThovpiCareerMatch {
+  career: ThovpiCareer;
+  score: number;
+  matchedAreas: {
+    area: ThovpiChasideCode;
+    label: string;
+    score: number;
+  }[];
 }
 
 export interface TestItem {

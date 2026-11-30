@@ -1,10 +1,13 @@
 import {
   collection,
   doc,
+  type DocumentData,
   getDoc,
   getDocs,
+  type QueryDocumentSnapshot,
   serverTimestamp,
   setDoc,
+  writeBatch,
 } from 'firebase/firestore';
 import { db } from './firebase';
 import {
@@ -12,11 +15,27 @@ import {
   type DevilmanTestResults,
   type HumanityVerdict,
 } from '../constants/psychometrics';
-import type { Character, Question } from '../types';
+import type {
+  Character,
+  Question,
+  ThovpiAnswers,
+  ThovpiCareer,
+  ThovpiChasideCode,
+  ThovpiQuestion,
+  ThovpiResponseField,
+  ThovpiResponseScales,
+  ThovpiResults,
+} from '../types';
 
 export interface LoadedGameSession {
   questions: Question[];
   characters: Character[];
+}
+
+export interface LoadedThovpiTest {
+  questions: ThovpiQuestion[];
+  responseScales: ThovpiResponseScales;
+  careers: ThovpiCareer[];
 }
 
 export interface SaveTestAttemptParams {
@@ -28,6 +47,15 @@ export interface SaveTestAttemptParams {
   devilmanResults: DevilmanTestResults | null;
   humanityVerdict: HumanityVerdict | null;
   oceanResults: ReturnType<typeof import('../utils/scoring').calculateTestResults> | null;
+}
+
+export interface SaveThovpiTestAttemptParams {
+  uid: string;
+  gameId: string;
+  gameTitle?: string;
+  questions: ThovpiQuestion[];
+  answers: ThovpiAnswers;
+  results: ThovpiResults;
 }
 
 export async function loadGameSession(gameId: string): Promise<LoadedGameSession> {
@@ -59,6 +87,230 @@ export async function loadGameSession(gameId: string): Promise<LoadedGameSession
       } as Character));
 
   return { questions, characters };
+}
+
+export async function loadThovpiTest(testId: string): Promise<LoadedThovpiTest> {
+  const [testSnapshot, questionsSnapshot, careerCategoriesSnapshot] = await Promise.all([
+    getDoc(doc(db, 'tests', testId)),
+    getDocs(collection(db, 'tests', testId, 'questions')),
+    getDocs(collection(db, 'tests', testId, 'career_categories')),
+  ]);
+
+  if (!testSnapshot.exists()) {
+    throw new Error(`TEST_NOT_FOUND:${testId}`);
+  }
+  if (questionsSnapshot.empty) {
+    throw new Error(`NO_QUESTIONS:${testId}`);
+  }
+
+  const scalesData = testSnapshot.data().responseScales;
+  if (
+    !scalesData
+    || !isStringArray(scalesData.aptitude)
+    || !isStringArray(scalesData.sectionRating)
+    || scalesData.aptitude.length !== 5
+    || scalesData.sectionRating.length !== 5
+  ) {
+    throw new Error(`INVALID_RESPONSE_SCALES:${testId}`);
+  }
+
+  const questions = questionsSnapshot.docs
+    .map((questionDocument) => parseThovpiQuestion(
+      questionDocument.id,
+      questionDocument.data(),
+    ))
+    .sort((left, right) => left.order - right.order);
+
+  if (questions.length !== 125) {
+    throw new Error(`INVALID_QUESTION_COUNT:${questions.length}`);
+  }
+  const jokeOrders = questions
+    .filter((question) => question.category === 'joke')
+    .map((question) => question.order);
+  if (
+    jokeOrders.length !== 5
+    || jokeOrders.some((order, index) => order !== [15, 41, 77, 100, 118][index])
+  ) {
+    throw new Error('INVALID_JOKE_QUESTION_SET');
+  }
+  const careers = parseThovpiCareerCategories(careerCategoriesSnapshot.docs);
+
+  return {
+    questions,
+    careers,
+    responseScales: {
+      aptitude: scalesData.aptitude,
+      sectionRating: scalesData.sectionRating,
+    },
+  };
+}
+
+function parseThovpiCareerCategories(
+  categoryDocuments: QueryDocumentSnapshot<DocumentData>[],
+): ThovpiCareer[] {
+  if (categoryDocuments.length !== 11) {
+    throw new Error(`INVALID_CAREER_CATEGORY_COUNT:${categoryDocuments.length}`);
+  }
+
+  const careersById = new Map<string, ThovpiCareer>();
+  categoryDocuments.forEach((categoryDocument) => {
+    const categoryData = categoryDocument.data();
+    if (
+      typeof categoryData.name !== 'string'
+      || typeof categoryData.order !== 'number'
+      || !Array.isArray(categoryData.careers)
+    ) {
+      throw new Error(`INVALID_CAREER_CATEGORY:${categoryDocument.id}`);
+    }
+
+    categoryData.careers.forEach((value: unknown, index: number) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) {
+        throw new Error(`INVALID_CAREER:${categoryDocument.id}:${index}`);
+      }
+
+      const careerData = value as Record<string, unknown>;
+      if (
+        typeof careerData.id !== 'string'
+        || typeof careerData.name !== 'string'
+        || typeof careerData.order !== 'number'
+        || !Array.isArray(careerData.chasideCodes)
+        || !careerData.chasideCodes.length
+        || !careerData.chasideCodes.every(isThovpiChasideCode)
+      ) {
+        throw new Error(`INVALID_CAREER:${categoryDocument.id}:${index}`);
+      }
+
+      const careerOrder = categoryData.order * 1000 + careerData.order;
+      const existing = careersById.get(careerData.id);
+      if (existing) {
+        if (existing.name !== careerData.name) {
+          throw new Error(`DUPLICATE_CAREER_ID:${careerData.id}`);
+        }
+        existing.categories = [...new Set([...existing.categories, categoryData.name])];
+        existing.chasideCodes = [...new Set([
+          ...existing.chasideCodes,
+          ...(careerData.chasideCodes as ThovpiChasideCode[]),
+        ])];
+        existing.order = Math.min(existing.order, careerOrder);
+      } else {
+        careersById.set(careerData.id, {
+          id: careerData.id,
+          name: careerData.name,
+          categories: [categoryData.name],
+          order: careerOrder,
+          chasideCodes: careerData.chasideCodes as ThovpiChasideCode[],
+        });
+      }
+    });
+  });
+
+  if (careersById.size !== 125) {
+    throw new Error(`INVALID_CAREER_COUNT:${careersById.size}`);
+  }
+  return [...careersById.values()].sort((left, right) => left.order - right.order);
+}
+
+function isThovpiChasideCode(value: unknown): value is ThovpiChasideCode {
+  return ['C', 'H', 'A', 'S', 'I', 'D', 'E'].includes(String(value));
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+function parseThovpiQuestion(id: string, data: Record<string, unknown>): ThovpiQuestion {
+  const isSection = (value: unknown) => ['A', 'B', 'C', 'D'].includes(String(value));
+  const expectedResponseFields: ThovpiResponseField[] = data.section === 'B'
+    ? ['aptitude']
+    : ['sectionRating'];
+  const responseFields = data.responseFields;
+  const expectedHollandRatingField = data.section === 'B' ? 'aptitude' : 'sectionRating';
+
+  if (
+    typeof data.order !== 'number'
+    || typeof data.text !== 'string'
+    || !isSection(data.section)
+    || (data.category !== 'scored' && data.category !== 'joke')
+    || typeof data.isScored !== 'boolean'
+    || !Array.isArray(responseFields)
+    || responseFields.length !== expectedResponseFields.length
+    || !responseFields.every((field, index) => field === expectedResponseFields[index])
+    || ((data.category === 'joke') !== (data.isScored === false))
+  ) {
+    throw new Error(`INVALID_QUESTION:${id}`);
+  }
+
+  if (
+    data.isScored
+    && (
+      typeof data.holland !== 'string'
+      || typeof data.intelligence !== 'string'
+      || typeof data.chaside !== 'string'
+      || data.hollandRatingField !== expectedHollandRatingField
+    )
+  ) {
+    throw new Error(`INVALID_SCORING_MAPPING:${id}`);
+  }
+
+  return { ...data, id } as ThovpiQuestion;
+}
+
+export async function saveThovpiTestAttempt({
+  uid,
+  gameId,
+  gameTitle,
+  questions,
+  answers,
+  results,
+}: SaveThovpiTestAttemptParams): Promise<void> {
+  const resolvedGameTitle = gameTitle || 'THOVPI-120';
+  const detailedResponses = questions.map((question) => ({
+    questionId: question.id,
+    order: question.order,
+    text: question.text,
+    section: question.section,
+    category: question.category,
+    isScored: question.isScored,
+    responseFields: question.responseFields,
+    holland: question.holland ?? null,
+    intelligence: question.intelligence ?? null,
+    chaside: question.chaside ?? null,
+    hollandRatingField: question.hollandRatingField ?? null,
+    answer: typeof answers[question.id] === 'number' ? answers[question.id] : null,
+  }));
+  const updatedAt = serverTimestamp();
+  const batch = writeBatch(db);
+
+  batch.set(doc(db, 'users', uid, 'test_attempts', 'thovpi_120'), {
+    testId: 'thovpi_120',
+    gameId,
+    gameTitle: resolvedGameTitle,
+    answeredScored: results.answeredScored,
+    holland: results.holland,
+    intelligences: results.intelligences,
+    chaside: results.chaside,
+    detailedResponses,
+    updatedAt,
+  });
+  batch.set(
+    doc(db, 'users', uid),
+    {
+      latestResult: {
+        gameId,
+        thovpiTest: {
+          testId: 'thovpi_120',
+          gameTitle: resolvedGameTitle,
+          holland: results.holland,
+          intelligences: results.intelligences,
+          chaside: results.chaside,
+          updatedAt,
+        },
+      },
+    },
+    { merge: true },
+  );
+
+  await batch.commit();
 }
 
 export async function loadDevilmanTestQuestions(): Promise<Question[]> {

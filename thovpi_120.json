@@ -1,0 +1,1895 @@
+{
+  "id": "thovpi_120",
+  "title": "THOVPI-120",
+  "subtitle": "Test Híbrido de Orientación Vocacional y Perfil de Inteligencias",
+  "format": "vocational_multi_rating",
+  "version": 1,
+  "isActive": false,
+  "questionCount": 125,
+  "scoredQuestionCount": 120,
+  "excludedQuestionOrders": [
+    15,
+    41,
+    77,
+    100,
+    118
+  ],
+  "responseScales": {
+    "aptitude": [
+      "No me considero capaz",
+      "Tengo muchas dificultades",
+      "Tengo una capacidad intermedia",
+      "Tengo buena capacidad",
+      "Tengo mucha facilidad o dominio"
+    ],
+    "sectionRating": [
+      "Nada",
+      "Poco",
+      "Moderadamente",
+      "Bastante",
+      "Muchísimo"
+    ],
+    "jokeRating": {
+      "min": 1,
+      "max": 5,
+      "prompt": "Cuánto te identificas con la afirmación"
+    }
+  },
+  "questions": [
+    {
+      "id": "q_001",
+      "order": 1,
+      "text": "Me fijo en cómo están construidos los objetos, máquinas o herramientas y suelo imaginar cómo encajan sus partes.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_002",
+      "order": 2,
+      "text": "Me siento cómodo manipulando herramientas o materiales con precisión y cuidado.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "CK",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_003",
+      "order": 3,
+      "text": "Cuando algo falla en un aparato o procedimiento práctico, busco la causa siguiendo un razonamiento paso a paso.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "LM",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_004",
+      "order": 4,
+      "text": "Suelo trabajar por mi cuenta y mantener la concentración hasta terminar una tarea manual exigente.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "IN",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_005",
+      "order": 5,
+      "text": "Observo proporciones, distancias y formas para entender cómo está construido un objeto o espacio.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_006",
+      "order": 6,
+      "text": "No me conformo con una explicación; necesito comprobar datos o evidencias.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "LM",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_007",
+      "order": 7,
+      "text": "Me llaman la atención los patrones del clima, los ecosistemas o los cambios del entorno.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "NA",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_008",
+      "order": 8,
+      "text": "Puedo imaginar la estructura de un sistema a partir de un esquema, mapa o diagrama.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "VE",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_009",
+      "order": 9,
+      "text": "Disfruto analizar un problema complejo en silencio antes de compartir una conclusión.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "IN",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_010",
+      "order": 10,
+      "text": "Me considero una persona que ordena datos y compara cifras antes de tomar una decisión.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "LM",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_011",
+      "order": 11,
+      "text": "Tengo facilidad para percibir combinaciones de colores, formas y composición.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "VE",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_012",
+      "order": 12,
+      "text": "Percibo con facilidad ritmos, tonos y variaciones de sonido en música o en el habla.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "MU",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_013",
+      "order": 13,
+      "text": "Me gusta encontrar palabras, imágenes o símbolos que comuniquen una idea de manera original.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "LI",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_014",
+      "order": 14,
+      "text": "Uso gestos, movimiento o expresión corporal para comunicar lo que siento o imagino.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "CK",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_015",
+      "order": 15,
+      "text": "Considero que los besos son una parte importante de la conexión íntima.",
+      "section": "A",
+      "category": "joke",
+      "isScored": false,
+      "responseFields": [
+        "sectionRating"
+      ]
+    },
+    {
+      "id": "q_016",
+      "order": 16,
+      "text": "Me fijo espontáneamente en la armonía visual de un espacio, una presentación o un objeto.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "VE",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_017",
+      "order": 17,
+      "text": "Me doy cuenta cuando alguien necesita apoyo, incluso si no lo expresa directamente.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "IP",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_018",
+      "order": 18,
+      "text": "Reflexiono sobre mis reacciones y emociones para responder con sensibilidad.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "IN",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_019",
+      "order": 19,
+      "text": "Me resulta natural escuchar y explicar temas delicados con respeto y claridad.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "LI",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_020",
+      "order": 20,
+      "text": "Presto atención a las condiciones del entorno que pueden afectar el bienestar de personas o comunidades.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "NA",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_021",
+      "order": 21,
+      "text": "Me describiría como alguien que disfruta acompañar y coordinar a otras personas para resolver sus necesidades.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "IP",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_022",
+      "order": 22,
+      "text": "Tomo la iniciativa cuando un grupo necesita organizarse para alcanzar un objetivo.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "IP",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_023",
+      "order": 23,
+      "text": "Puedo defender una propuesta con argumentos claros y adaptados a quien me escucha.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "LI",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_024",
+      "order": 24,
+      "text": "Mantengo el control de mis movimientos y actúo con decisión cuando una tarea exige rapidez y disciplina.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "CK",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_025",
+      "order": 25,
+      "text": "Percibo el tono emocional de una conversación y sé modular mi voz para motivar al grupo.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "MU",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_026",
+      "order": 26,
+      "text": "Me gusta movilizar a otras personas alrededor de una idea que considero valiosa.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "IP",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_027",
+      "order": 27,
+      "text": "Me gusta que los procedimientos estén definidos y que los resultados puedan revisarse con criterios claros.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "LM",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_028",
+      "order": 28,
+      "text": "Soy observador y cuidadoso al clasificar información recogida del entorno.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "NA",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_029",
+      "order": 29,
+      "text": "Detecto secuencias, repeticiones o cambios de ritmo y me resulta natural mantener un orden de pasos.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "MU",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_030",
+      "order": 30,
+      "text": "Procuro que las tareas de un equipo estén claras y que cada persona sepa qué debe hacer.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "IP",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_031",
+      "order": 31,
+      "text": "Me siento cómodo siguiendo instrucciones precisas y verificando que no se omita ningún paso.",
+      "section": "A",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "LM",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_032",
+      "order": 32,
+      "text": "Puedo interpretar planos, croquis o diagramas para montar, ajustar o reparar algo.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "R",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_033",
+      "order": 33,
+      "text": "Puedo usar herramientas e instrumentos manuales con coordinación y precisión.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "R",
+      "intelligence": "CK",
+      "chaside": "I",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_034",
+      "order": 34,
+      "text": "Puedo identificar la causa probable de una falla y probar soluciones prácticas en orden.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "R",
+      "intelligence": "LM",
+      "chaside": "D",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_035",
+      "order": 35,
+      "text": "Puedo mantener la calma, concentrarme y trabajar autónomamente cuando la tarea manual se complica.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "R",
+      "intelligence": "IN",
+      "chaside": "D",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_036",
+      "order": 36,
+      "text": "Puedo calcular medidas, distancias y proporciones para construir o ajustar un objeto.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "R",
+      "intelligence": "CK",
+      "chaside": "E",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_037",
+      "order": 37,
+      "text": "Puedo analizar datos, reconocer relaciones y formular explicaciones basadas en evidencia.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "I",
+      "intelligence": "LM",
+      "chaside": "E",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_038",
+      "order": 38,
+      "text": "Puedo observar muestras, fenómenos o cambios ambientales y registrar diferencias relevantes.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "I",
+      "intelligence": "NA",
+      "chaside": "E",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_039",
+      "order": 39,
+      "text": "Puedo interpretar mapas, gráficos o modelos para representar un fenómeno o sistema.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "I",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_040",
+      "order": 40,
+      "text": "Puedo sostener una investigación por etapas sin perder el hilo de la pregunta inicial.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "I",
+      "intelligence": "IN",
+      "chaside": "I",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_041",
+      "order": 41,
+      "text": "La intimidad sexual tiene un peso importante en la satisfacción de una relación.",
+      "section": "B",
+      "category": "joke",
+      "isScored": false,
+      "responseFields": [
+        "aptitude"
+      ]
+    },
+    {
+      "id": "q_042",
+      "order": 42,
+      "text": "Puedo ordenar resultados y distinguir qué información es relevante para un informe.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "I",
+      "intelligence": "NA",
+      "chaside": "C",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_043",
+      "order": 43,
+      "text": "Puedo crear composiciones visuales equilibradas usando formas, colores o imágenes.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "A",
+      "intelligence": "VE",
+      "chaside": "A",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_044",
+      "order": 44,
+      "text": "Puedo reconocer y reproducir patrones rítmicos o secuencias sonoras.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "A",
+      "intelligence": "MU",
+      "chaside": "A",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_045",
+      "order": 45,
+      "text": "Puedo redactar textos, guiones o mensajes con una voz creativa y coherente.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "A",
+      "intelligence": "LI",
+      "chaside": "A",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_046",
+      "order": 46,
+      "text": "Puedo representar ideas mediante movimientos, gestos o ejecución física expresiva.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "A",
+      "intelligence": "CK",
+      "chaside": "H",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_047",
+      "order": 47,
+      "text": "Puedo organizar materiales, referencias y etapas para completar un proyecto creativo sin perder detalles.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "A",
+      "intelligence": "MU",
+      "chaside": "C",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_048",
+      "order": 48,
+      "text": "Puedo escuchar a una persona, identificar su necesidad y responder de manera respetuosa.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "S",
+      "intelligence": "IP",
+      "chaside": "S",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_049",
+      "order": 49,
+      "text": "Puedo reconocer mis límites y manejar mis emociones en situaciones de tensión.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "S",
+      "intelligence": "IN",
+      "chaside": "S",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_050",
+      "order": 50,
+      "text": "Puedo explicar información sensible de forma comprensible y sin juzgar.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "S",
+      "intelligence": "LI",
+      "chaside": "H",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_051",
+      "order": 51,
+      "text": "Puedo registrar y ordenar factores del entorno y hábitos relevantes para el seguimiento del bienestar.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "S",
+      "intelligence": "NA",
+      "chaside": "C",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_052",
+      "order": 52,
+      "text": "Puedo registrar observaciones sobre el bienestar de un grupo y detectar patrones que requieren atención.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "S",
+      "intelligence": "NA",
+      "chaside": "C",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_053",
+      "order": 53,
+      "text": "Puedo distribuir responsabilidades y coordinar el avance de un equipo.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "E",
+      "intelligence": "IP",
+      "chaside": "C",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_054",
+      "order": 54,
+      "text": "Puedo presentar una propuesta y responder preguntas con argumentos claros.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "E",
+      "intelligence": "LI",
+      "chaside": "C",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_055",
+      "order": 55,
+      "text": "Puedo actuar con coordinación física y rapidez en ejercicios o tareas que requieren disciplina.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "E",
+      "intelligence": "CK",
+      "chaside": "S",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_056",
+      "order": 56,
+      "text": "Puedo mantener el ritmo y la energía de un grupo durante una actividad o presentación.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "E",
+      "intelligence": "MU",
+      "chaside": "S",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_057",
+      "order": 57,
+      "text": "Puedo realizar procedimientos prácticos siguiendo normas de seguridad y cuidado de otras personas.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "E",
+      "intelligence": "CK",
+      "chaside": "H",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_058",
+      "order": 58,
+      "text": "Puedo elaborar registros ordenados y detectar inconsistencias en documentos o inventarios técnicos.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "C",
+      "intelligence": "LM",
+      "chaside": "I",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_059",
+      "order": 59,
+      "text": "Puedo clasificar muestras u observaciones del entorno aplicando criterios consistentes.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "C",
+      "intelligence": "NA",
+      "chaside": "D",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_060",
+      "order": 60,
+      "text": "Puedo identificar secuencias o patrones repetidos en datos de medición, señales o registros.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "C",
+      "intelligence": "MU",
+      "chaside": "E",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_061",
+      "order": 61,
+      "text": "Puedo coordinar a varias personas para recopilar información sin duplicar ni omitir tareas.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "C",
+      "intelligence": "IP",
+      "chaside": "E",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_062",
+      "order": 62,
+      "text": "Puedo aplicar listas de control y verificar que se cumplan protocolos relacionados con seguridad o salud.",
+      "section": "B",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "aptitude"
+      ],
+      "holland": "C",
+      "intelligence": "NA",
+      "chaside": "S",
+      "hollandRatingField": "aptitude"
+    },
+    {
+      "id": "q_063",
+      "order": 63,
+      "text": "Me gustaría diseñar, construir o mejorar objetos, máquinas, instalaciones o espacios funcionales.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_064",
+      "order": 64,
+      "text": "Me gustaría trabajar directamente con herramientas, equipos o materiales para crear o reparar soluciones.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "CK",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_065",
+      "order": 65,
+      "text": "Me gustaría resolver problemas prácticos mediante cálculos, pruebas y ajustes.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "LM",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_066",
+      "order": 66,
+      "text": "Me gustaría asumir tareas independientes que requieran concentración, precisión y responsabilidad.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "IN",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_067",
+      "order": 67,
+      "text": "Me gustaría aplicar conocimientos técnicos para mejorar condiciones de seguridad, salud o funcionamiento de un lugar.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "LM",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_068",
+      "order": 68,
+      "text": "Me gustaría investigar por qué ocurre un fenómeno y contrastar distintas hipótesis.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "LM",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_069",
+      "order": 69,
+      "text": "Me gustaría estudiar ecosistemas, seres vivos, materiales o procesos naturales.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "NA",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_070",
+      "order": 70,
+      "text": "Me gustaría desarrollar modelos, planos o simulaciones para comprender sistemas complejos.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_071",
+      "order": 71,
+      "text": "Me gustaría profundizar durante largo tiempo en un problema hasta encontrar una explicación sólida.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "IN",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_072",
+      "order": 72,
+      "text": "Me gustaría analizar resultados y elaborar informes para orientar decisiones basadas en evidencia.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "LM",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_073",
+      "order": 73,
+      "text": "Me gustaría crear obras, diseños o experiencias visuales que transmitan una idea.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "VE",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_074",
+      "order": 74,
+      "text": "Me gustaría dedicarme a la música, composición, sonido o producción rítmica.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "MU",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_075",
+      "order": 75,
+      "text": "Me gustaría escribir, narrar, guionizar o comunicar ideas mediante recursos creativos.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "LI",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_076",
+      "order": 76,
+      "text": "Me gustaría desarrollar proyectos escénicos o expresivos que integren cuerpo y movimiento.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "CK",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_077",
+      "order": 77,
+      "text": "Me gusta tomar la iniciativa en situaciones íntimas.",
+      "section": "C",
+      "category": "joke",
+      "isScored": false,
+      "responseFields": [
+        "sectionRating"
+      ]
+    },
+    {
+      "id": "q_078",
+      "order": 78,
+      "text": "Me gustaría planificar y presentar proyectos creativos con una identidad y organización propias.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "LI",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_079",
+      "order": 79,
+      "text": "Me gustaría orientar, acompañar o apoyar a personas en procesos de bienestar o desarrollo.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "IP",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_080",
+      "order": 80,
+      "text": "Me gustaría comprender las necesidades personales y emocionales de las personas para brindar apoyo.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "IN",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_081",
+      "order": 81,
+      "text": "Me gustaría enseñar, orientar o comunicar información útil a personas o comunidades.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "LI",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_082",
+      "order": 82,
+      "text": "Me gustaría participar en proyectos que mejoren el ambiente y las condiciones de vida de una comunidad.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "NA",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_083",
+      "order": 83,
+      "text": "Me gustaría trabajar en educación, asesoría, mediación o defensa de derechos.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "LI",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_084",
+      "order": 84,
+      "text": "Me gustaría dirigir proyectos y coordinar personas para convertir ideas en resultados.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "IP",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_085",
+      "order": 85,
+      "text": "Me gustaría representar una iniciativa, negociar acuerdos y defender propuestas ante distintos públicos.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "LI",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_086",
+      "order": 86,
+      "text": "Me gustaría asumir responsabilidades en contextos que requieran presencia, disciplina y respuesta física.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "CK",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_087",
+      "order": 87,
+      "text": "Me gustaría comunicar mensajes motivadores usando la voz, el ritmo y la expresión.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "MU",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_088",
+      "order": 88,
+      "text": "Me gustaría emprender o impulsar proyectos culturales, sociales o creativos con objetivos concretos.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "LI",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_089",
+      "order": 89,
+      "text": "Me gustaría diseñar procedimientos, sistemas de registro o controles para que una organización funcione mejor.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "LM",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_090",
+      "order": 90,
+      "text": "Me gustaría trabajar en investigación aplicada a fenómenos naturales o ambientales.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "NA",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_091",
+      "order": 91,
+      "text": "Me gustaría analizar señales, secuencias o patrones para mejorar procesos y detectar anomalías.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "MU",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_092",
+      "order": 92,
+      "text": "Me gustaría coordinar información, recursos y personas siguiendo procedimientos claros.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "IP",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_093",
+      "order": 93,
+      "text": "Me gustaría organizar procesos de producción, documentación o montaje de proyectos artísticos.",
+      "section": "C",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "IP",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_094",
+      "order": 94,
+      "text": "Cuando puedo elegir, prefiero trabajar con objetos, equipos o espacios reales antes que limitarme a hablar de ellos.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_095",
+      "order": 95,
+      "text": "Prefiero actividades prácticas donde pueda manipular, ensamblar, probar o reparar materiales.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "CK",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_096",
+      "order": 96,
+      "text": "Prefiero enfrentar un problema concreto, medirlo y probar soluciones hasta que funcione.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "LM",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_097",
+      "order": 97,
+      "text": "Prefiero tareas independientes en las que pueda avanzar a mi ritmo y verificar mi propio trabajo.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "IN",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_098",
+      "order": 98,
+      "text": "Prefiero comprobar personalmente que una instalación, herramienta o procedimiento funcione de forma segura.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "R",
+      "intelligence": "IN",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_099",
+      "order": 99,
+      "text": "Prefiero investigar preguntas difíciles antes que aceptar la primera explicación disponible.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "LM",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_100",
+      "order": 100,
+      "text": "Me atraen más los encuentros espontáneos que los planificados.",
+      "section": "D",
+      "category": "joke",
+      "isScored": false,
+      "responseFields": [
+        "sectionRating"
+      ]
+    },
+    {
+      "id": "q_101",
+      "order": 101,
+      "text": "Prefiero observar fenómenos naturales, recoger datos y comparar sus cambios.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "NA",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_102",
+      "order": 102,
+      "text": "Prefiero usar mapas, diagramas, modelos o simulaciones para estudiar un problema.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "VE",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_103",
+      "order": 103,
+      "text": "Prefiero profundizar en un tema por mi cuenta, con tiempo para analizarlo cuidadosamente.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "IN",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_104",
+      "order": 104,
+      "text": "Prefiero revisar la evidencia y sus implicaciones antes de recomendar una decisión.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "I",
+      "intelligence": "IN",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_105",
+      "order": 105,
+      "text": "Prefiero actividades en las que pueda diseñar, dibujar o transformar visualmente una idea.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "VE",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_106",
+      "order": 106,
+      "text": "Prefiero crear o interpretar música y explorar ritmos o sonidos.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "MU",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_107",
+      "order": 107,
+      "text": "Prefiero escribir, narrar o desarrollar conceptos originales.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "LI",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_108",
+      "order": 108,
+      "text": "Prefiero expresar ideas mediante el cuerpo, la actuación, el movimiento o la puesta en escena.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "CK",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_109",
+      "order": 109,
+      "text": "Prefiero organizar materiales, tiempos y etapas de un proyecto creativo para que el resultado final sea coherente.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "A",
+      "intelligence": "CK",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_110",
+      "order": 110,
+      "text": "Prefiero escuchar y acompañar a alguien antes que resolver la situación sin tomar en cuenta a la persona.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "IP",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_111",
+      "order": 111,
+      "text": "Prefiero comprender qué siente una persona y ayudarla a encontrar sus propios recursos.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "IN",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_112",
+      "order": 112,
+      "text": "Prefiero explicar, enseñar o traducir información para que otras personas puedan utilizarla.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "LI",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_113",
+      "order": 113,
+      "text": "Prefiero actividades relacionadas con el cuidado del ambiente y la calidad de vida de las comunidades.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "NA",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_114",
+      "order": 114,
+      "text": "Prefiero organizar información de seguimiento para apoyar la atención y el bienestar de otras personas.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "S",
+      "intelligence": "NA",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_115",
+      "order": 115,
+      "text": "Prefiero tomar decisiones, asignar responsabilidades y conducir un proyecto hacia una meta.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "IP",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_116",
+      "order": 116,
+      "text": "Prefiero negociar, presentar ideas y convencer mediante argumentos.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "LI",
+      "chaside": "D",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_117",
+      "order": 117,
+      "text": "Prefiero actividades que requieren disciplina física, coordinación y capacidad de respuesta.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "CK",
+      "chaside": "H",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_118",
+      "order": 118,
+      "text": "En la intimidad, prefiero llevar el control antes que cederlo a la otra persona.",
+      "section": "D",
+      "category": "joke",
+      "isScored": false,
+      "responseFields": [
+        "sectionRating"
+      ]
+    },
+    {
+      "id": "q_119",
+      "order": 119,
+      "text": "Prefiero animar a un grupo mediante actividades de comunicación, voz y ritmo.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "MU",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_120",
+      "order": 120,
+      "text": "Prefiero impulsar proyectos culturales o artísticos en los que haya que coordinar personas y presentar resultados.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "E",
+      "intelligence": "MU",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_121",
+      "order": 121,
+      "text": "Prefiero llevar registros, comprobar cifras y mantener la información ordenada y verificable.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "LM",
+      "chaside": "I",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_122",
+      "order": 122,
+      "text": "Prefiero clasificar muestras, observaciones o datos del entorno mediante criterios estables.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "NA",
+      "chaside": "E",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_123",
+      "order": 123,
+      "text": "Prefiero detectar patrones repetidos en sonidos, señales o secuencias de información.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "MU",
+      "chaside": "S",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_124",
+      "order": 124,
+      "text": "Prefiero coordinar tareas entre varias personas y asegurar que la información llegue a quien corresponde.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "IP",
+      "chaside": "C",
+      "hollandRatingField": "sectionRating"
+    },
+    {
+      "id": "q_125",
+      "order": 125,
+      "text": "Prefiero seguir un proceso organizado para producir, documentar o montar un resultado creativo.",
+      "section": "D",
+      "category": "scored",
+      "isScored": true,
+      "responseFields": [
+        "sectionRating"
+      ],
+      "holland": "C",
+      "intelligence": "IP",
+      "chaside": "A",
+      "hollandRatingField": "sectionRating"
+    }
+  ]
+}
