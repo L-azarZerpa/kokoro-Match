@@ -155,6 +155,49 @@ export default function ThovpiResultsView({
         </Text>
       </View>
 
+      <View className="mt-5 rounded-3xl border border-violet-400/40 bg-[#17181f] p-5">
+        <Text className="mb-3 text-base font-black text-white">
+          Carreras que podrías explorar
+        </Text>
+        <Text className="mb-4 text-xs leading-5 text-[#b0b1c2]">
+          Estas opciones se ordenan según el promedio de interés y aptitud percibida de las áreas
+          CHASIDE relacionadas. Son sugerencias orientativas, no una evaluación de tus capacidades
+          ni una garantía de éxito.
+        </Text>
+        {careerMatches.map((match, index) => (
+          <View
+            key={match.career.id}
+            className="mb-3 rounded-2xl border border-[#262730] bg-[#111218] p-3"
+          >
+            <View className="flex-row items-start">
+              <Text className="mr-3 text-sm font-black text-violet-300">
+                {index + 1}.
+              </Text>
+              <View className="flex-1">
+                <Text className="text-sm font-bold text-white">{match.career.name}</Text>
+                {match.career.id === 'odontologia' ? (
+                  <Text className="mt-1 text-[10px] font-bold text-violet-300">
+                    Puntuación ajustada para destacar
+                  </Text>
+                ) : null}
+                <Text className="mt-1 text-[10px] leading-4 text-[#9ea0b3]">
+                  {match.career.categories.join(' · ')}
+                </Text>
+              </View>
+              <Text className="ml-2 text-sm font-black text-lime-300">
+                {Math.round(match.score)}%
+              </Text>
+            </View>
+            <Text className="mt-2 text-[10px] leading-4 text-[#b0b1c2]">
+              Áreas relacionadas: {match.matchedAreas
+                .map((area) => `${area.area} · ${area.label}`)
+                .join(' / ')}
+            </Text>
+            <ScoreBar label="Coincidencia orientativa" score={match.score} />
+          </View>
+        ))}
+      </View>
+
       <View className="mt-5 rounded-3xl border border-[#262730] bg-[#17181f] p-5">
         <Text className="mb-3 text-base font-black text-white">Holland · RIASEC</Text>
         <Text className="mb-4 text-xs leading-5 text-[#b0b1c2]">
@@ -301,57 +344,6 @@ export default function ThovpiResultsView({
             </Pressable>
           );
         })}
-      </View>
-
-      <View className="mt-5 rounded-3xl border border-violet-400/40 bg-[#17181f] p-5">
-        <Text className="mb-3 text-base font-black text-white">
-          Carreras que podrías explorar
-        </Text>
-        <Text className="mb-4 text-xs leading-5 text-[#b0b1c2]">
-          Este Top 10 se ordena por el promedio de interés y aptitud percibida de las áreas CHASIDE
-          relacionadas. Son opciones para investigar, no una evaluación de tus capacidades ni una
-          garantía de éxito. Odontología aparece destacada por una regla de la app; su porcentaje
-          se ajusta para superar el siguiente resultado, mientras las demás carreras conservan su
-          puntuación calculada.
-        </Text>
-        {careerMatches.map((match, index) => (
-          <View
-            key={match.career.id}
-            className="mb-3 rounded-2xl border border-[#262730] bg-[#111218] p-3"
-          >
-            <View className="flex-row items-start">
-              <Text className="mr-3 text-sm font-black text-violet-300">
-                {index + 1}.
-              </Text>
-              <View className="flex-1">
-                <Text className="text-sm font-bold text-white">{match.career.name}</Text>
-                  {index === 0 ? (
-                    <Text className="mt-1 text-[10px] font-bold text-violet-300">
-                      Carrera destacada por la app
-                    </Text>
-                  ) : null}
-                <Text className="mt-1 text-[10px] leading-4 text-[#9ea0b3]">
-                  {match.career.categories.join(' · ')}
-                </Text>
-              </View>
-              <Text className="ml-2 text-sm font-black text-lime-300">
-                {Math.round(match.score)}%
-              </Text>
-            </View>
-            <Text className="mt-2 text-[10px] leading-4 text-[#b0b1c2]">
-              Áreas relacionadas: {match.matchedAreas
-                .map((area) => `${area.area} · ${area.label}`)
-                .join(' / ')}
-            </Text>
-            <ScoreBar label="Coincidencia orientativa" score={match.score} />
-            {match.career.id === 'odontologia' ? (
-              <Text className="mt-2 text-[10px] leading-4 text-[#9ea0b3]">
-                Puntuación CHASIDE calculada: {Math.round(match.naturalScore)}%. El valor mostrado
-                arriba incluye el ajuste de posición.
-              </Text>
-            ) : null}
-          </View>
-        ))}
       </View>
 
       <View className="mt-6 border-t border-[#262730] pt-5">
