@@ -116,6 +116,10 @@ export async function loadThovpiTest(testId: string): Promise<LoadedThovpiTest> 
     throw new Error(`INVALID_RESPONSE_SCALES:${testId}`);
   }
 
+  if (questionsSnapshot.size !== 120) {
+    throw new Error(`INVALID_QUESTION_COUNT:${questionsSnapshot.size}`);
+  }
+
   const questions = questionsSnapshot.docs
     .map((questionDocument) => parseThovpiQuestion(
       questionDocument.id,
@@ -123,17 +127,14 @@ export async function loadThovpiTest(testId: string): Promise<LoadedThovpiTest> 
     ))
     .sort((left, right) => left.order - right.order);
 
-  if (questions.length !== 125) {
-    throw new Error(`INVALID_QUESTION_COUNT:${questions.length}`);
-  }
-  const jokeOrders = questions
-    .filter((question) => question.category === 'joke')
-    .map((question) => question.order);
   if (
-    jokeOrders.length !== 5
-    || jokeOrders.some((order, index) => order !== [15, 41, 77, 100, 118][index])
+    questions.length !== 120
+    || questions.some((question, index) =>
+      question.order !== index + 1
+      || question.id !== `q_${String(index + 1).padStart(3, '0')}`,
+    )
   ) {
-    throw new Error('INVALID_JOKE_QUESTION_SET');
+    throw new Error(`INVALID_QUESTION_COUNT:${questions.length}`);
   }
   const careers = parseThovpiCareerCategories(careerCategoriesSnapshot.docs);
 
@@ -232,12 +233,11 @@ function parseThovpiQuestion(id: string, data: Record<string, unknown>): ThovpiQ
     typeof data.order !== 'number'
     || typeof data.text !== 'string'
     || !isSection(data.section)
-    || (data.category !== 'scored' && data.category !== 'joke')
-    || typeof data.isScored !== 'boolean'
+    || data.category !== 'scored'
+    || data.isScored !== true
     || !Array.isArray(responseFields)
     || responseFields.length !== expectedResponseFields.length
     || !responseFields.every((field, index) => field === expectedResponseFields[index])
-    || ((data.category === 'joke') !== (data.isScored === false))
   ) {
     throw new Error(`INVALID_QUESTION:${id}`);
   }

@@ -16,7 +16,12 @@ async function commitInChunks(items, buildOp) {
   }
 }
 
-async function upsertTestsCollection({ collectionName = 'tests', tests = [] }) {
+async function upsertTestsCollection({
+  collectionName = 'tests',
+  tests = [],
+  pruneQuestions = false,
+  replaceTestDocuments = false,
+}) {
   for (const testItem of tests) {
     const { id, questions = [], careerCategories = [], ...testData } = testItem;
     if (typeof id !== 'string' || !id) {
@@ -29,7 +34,12 @@ async function upsertTestsCollection({ collectionName = 'tests', tests = [] }) {
       throw new Error(`El test "${id}" debe tener un arreglo "careerCategories".`);
     }
 
-    await db.doc(`${collectionName}/${id}`).set(testData, { merge: true });
+    const testReference = db.doc(`${collectionName}/${id}`);
+    if (replaceTestDocuments) {
+      await testReference.set(testData);
+    } else {
+      await testReference.set(testData, { merge: true });
+    }
 
     if (questions.length > 0) {
       await commitInChunks(questions, (batch, q, idx) => {
@@ -43,6 +53,28 @@ async function upsertTestsCollection({ collectionName = 'tests', tests = [] }) {
           ...qPayload,
         });
       });
+
+      if (pruneQuestions) {
+        const expectedQuestionIds = new Set(
+          questions.map((question, index) =>
+            question.id ?? `q_${String(question.order ?? index + 1).padStart(3, '0')}`,
+          ),
+        );
+        const existingQuestions = await db
+          .collection(`${collectionName}/${id}/questions`)
+          .get();
+        const staleQuestions = existingQuestions.docs.filter(
+          (questionDocument) => !expectedQuestionIds.has(questionDocument.id),
+        );
+        await commitInChunks(staleQuestions, (batch, questionDocument) => {
+          batch.delete(questionDocument.ref);
+        });
+        if (staleQuestions.length > 0) {
+          console.log(
+            `Eliminadas ${staleQuestions.length} preguntas obsoletas de ${collectionName}/${id}/questions.`,
+          );
+        }
+      }
     }
 
     if (careerCategories.length > 0) {
@@ -96,16 +128,20 @@ async function uploadThovpiTest() {
   ) {
     throw new Error('thovpi_careers.json debe tener el testId y los arreglos categories y careerChasideOverrides.');
   }
-  if (rawTest.questions.length !== 125) {
-    throw new Error(`THOVPI debe tener 125 preguntas; se encontraron ${rawTest.questions.length}.`);
-  }
-
-  const jokeQuestions = rawTest.questions.filter((question) => question.category === 'joke');
   if (
-    jokeQuestions.length !== 5
-    || jokeQuestions.some((question) => question.isScored !== false)
+    rawTest.questions.length !== 120
+    || rawTest.questionCount !== 120
+    || rawTest.scoredQuestionCount !== 120
   ) {
-    throw new Error('THOVPI debe tener cinco preguntas category "joke" excluidas de puntuación.');
+    throw new Error(`THOVPI debe tener 120 preguntas puntuables; se encontraron ${rawTest.questions.length}.`);
+  }
+  if (rawTest.questions.some((question, index) =>
+    question.category !== 'scored'
+    || question.isScored !== true
+    || question.order !== index + 1
+    || question.id !== `q_${String(index + 1).padStart(3, '0')}`,
+  )) {
+    throw new Error('Las preguntas THOVPI deben estar puntuadas y numeradas consecutivamente del 1 al 120.');
   }
 
   const careerCategories = buildThovpiCareerCategories(careerCatalog);
@@ -126,6 +162,8 @@ async function uploadThovpiTest() {
       ...rawTest,
       careerCategories,
     }],
+    pruneQuestions: true,
+    replaceTestDocuments: true,
   });
   console.log('Importación del THOVPI terminada.');
 }

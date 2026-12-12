@@ -124,9 +124,7 @@ export function calculateThovpiResults(
     E: { interest: createTotal(), aptitude: createTotal(), hollandRelated: createTotal(), intelligenceInterest: createTotal(), intelligenceAptitude: createTotal() },
   };
 
-  const scoredQuestions = questions.filter(
-    (question) => question.isScored && question.category !== 'joke',
-  );
+  const scoredQuestions = questions.filter((question) => question.isScored);
   if (!scoredQuestions.length) {
     throw new Error('THOVPI_NO_SCORED_QUESTIONS');
   }

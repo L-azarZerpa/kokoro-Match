@@ -41,7 +41,7 @@ export interface ThovpiQuestion {
   order: number;
   text: string;
   section: ThovpiSection;
-  category: 'scored' | 'joke';
+  category: 'scored';
   isScored: boolean;
   responseFields: ThovpiResponseField[];
   holland?: ThovpiHollandDimension;

@@ -104,19 +104,16 @@ function getThovpiLoadErrorMessage(error: unknown): string {
     return 'No existe tests/thovpi_120 en Firestore. Ejecuta node adminTool.js para subir el test.';
   }
   if (detail.startsWith('NO_QUESTIONS:')) {
-    return 'El test existe, pero no tiene preguntas. Ejecuta node adminTool.js para subir sus 125 preguntas.';
+    return 'El test existe, pero no tiene preguntas. Ejecuta node adminTool.js para subir sus 120 preguntas.';
   }
   if (detail.startsWith('INVALID_RESPONSE_SCALES:')) {
     return 'Las escalas guardadas en Firestore no coinciden con el formato actual. Ejecuta node adminTool.js para actualizarlas.';
   }
   if (detail.startsWith('INVALID_QUESTION_COUNT:')) {
-    return `Firestore no tiene las 125 preguntas esperadas (${detail}). Ejecuta node adminTool.js para sincronizarlas.`;
+    return `Firestore no tiene las 120 preguntas esperadas o no están numeradas consecutivamente (${detail}). Ejecuta node adminTool.js para sincronizarlas.`;
   }
   if (detail.startsWith('INVALID_QUESTION:') || detail.startsWith('INVALID_SCORING_MAPPING:')) {
     return `Una pregunta en Firestore tiene datos incompletos o antiguos (${detail}). Ejecuta node adminTool.js para sincronizarla.`;
-  }
-  if (detail === 'INVALID_JOKE_QUESTION_SET') {
-    return 'Las cinco preguntas excluidas no están en las posiciones esperadas. Ejecuta node adminTool.js para sincronizar el test.';
   }
   if (
     detail.startsWith('INVALID_CAREER_CATEGORY_COUNT:')
