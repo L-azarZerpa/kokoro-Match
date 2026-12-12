@@ -95,7 +95,6 @@ export interface ThovpiCareer {
 export interface ThovpiCareerMatch {
   career: ThovpiCareer;
   score: number;
-  naturalScore: number;
   matchedAreas: {
     area: ThovpiChasideCode;
     label: string;

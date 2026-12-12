@@ -278,7 +278,6 @@ export async function saveThovpiTestAttempt({
     categories: match.career.categories,
     chasideCodes: match.career.chasideCodes,
     score: match.score,
-    naturalScore: match.naturalScore,
     matchedAreas: match.matchedAreas,
   }));
   const detailedResponses = questions.map((question) => ({

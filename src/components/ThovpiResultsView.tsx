@@ -175,11 +175,6 @@ export default function ThovpiResultsView({
               </Text>
               <View className="flex-1">
                 <Text className="text-sm font-bold text-white">{match.career.name}</Text>
-                {match.career.id === 'odontologia' ? (
-                  <Text className="mt-1 text-[10px] font-bold text-violet-300">
-                    Puntuación ajustada para destacar
-                  </Text>
-                ) : null}
                 <Text className="mt-1 text-[10px] leading-4 text-[#9ea0b3]">
                   {match.career.categories.join(' · ')}
                 </Text>
